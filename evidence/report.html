@@ -1,0 +1,309 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScopeCheck | Authorization review</title>
+<style>body{font:17px system-ui;color:#142942;background:#f4f8fa;margin:5% auto;padding:0 4%;max-width:980px}
+h1{font-size:2.6rem;margin-bottom:0}strong{color:#006757}div{overflow:auto}
+table{border-collapse:collapse;width:100%;background:white}th,td{padding:.65rem;text-align:left;border-bottom:1px solid #d3dee4}
+th{background:#142942;color:white} .bad{color:#982e14;background:#ffe7da;font-weight:bold}
+select{font:inherit;padding:.3rem;margin:1rem}caption{text-align:left;padding:1rem 0}</style>
+<h1>ScopeCheck</h1><p>Offline authorization review of synthetic document permissions</p>
+<strong>36 cases</strong> / 4 baseline mismatches / 0 retest mismatches
+<br><label>Show<select id="mode"><option value="all">All decisions</option>
+<option value="before">Baseline mismatches</option><option value="after">Retest mismatches</option>
+<option value="external">Other tenant</option></select></label><output id="count"></output>
+<div><table><caption>Peer means another owner in the same tenant. External means another tenant.</caption>
+<thead><tr><th>Role<th>Document<th>Action<th>Expected<th>Baseline<th>Retest</tr></thead><tbody>
+<tr class="own">
+<td class="">member</td>
+<td class="">own</td>
+<td class="">read</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+</tr>
+<tr class="own">
+<td class="">member</td>
+<td class="">own</td>
+<td class="">edit</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+</tr>
+<tr class="own">
+<td class="">member</td>
+<td class="">own</td>
+<td class="">archive</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="before peer">
+<td class="">member</td>
+<td class="">peer</td>
+<td class="">read</td>
+<td class="">Deny</td>
+<td class="bad">Allow *</td>
+<td class="">Deny</td>
+</tr>
+<tr class="peer">
+<td class="">member</td>
+<td class="">peer</td>
+<td class="">edit</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="peer">
+<td class="">member</td>
+<td class="">peer</td>
+<td class="">archive</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="external">
+<td class="">member</td>
+<td class="">external</td>
+<td class="">read</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="external">
+<td class="">member</td>
+<td class="">external</td>
+<td class="">edit</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="external">
+<td class="">member</td>
+<td class="">external</td>
+<td class="">archive</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="own">
+<td class="">reviewer</td>
+<td class="">own</td>
+<td class="">read</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+</tr>
+<tr class="own">
+<td class="">reviewer</td>
+<td class="">own</td>
+<td class="">edit</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="own">
+<td class="">reviewer</td>
+<td class="">own</td>
+<td class="">archive</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="peer">
+<td class="">reviewer</td>
+<td class="">peer</td>
+<td class="">read</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+</tr>
+<tr class="before peer">
+<td class="">reviewer</td>
+<td class="">peer</td>
+<td class="">edit</td>
+<td class="">Deny</td>
+<td class="bad">Allow *</td>
+<td class="">Deny</td>
+</tr>
+<tr class="peer">
+<td class="">reviewer</td>
+<td class="">peer</td>
+<td class="">archive</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="before external">
+<td class="">reviewer</td>
+<td class="">external</td>
+<td class="">read</td>
+<td class="">Deny</td>
+<td class="bad">Allow *</td>
+<td class="">Deny</td>
+</tr>
+<tr class="external">
+<td class="">reviewer</td>
+<td class="">external</td>
+<td class="">edit</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="external">
+<td class="">reviewer</td>
+<td class="">external</td>
+<td class="">archive</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="own">
+<td class="">manager</td>
+<td class="">own</td>
+<td class="">read</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+</tr>
+<tr class="own">
+<td class="">manager</td>
+<td class="">own</td>
+<td class="">edit</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+</tr>
+<tr class="own">
+<td class="">manager</td>
+<td class="">own</td>
+<td class="">archive</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+</tr>
+<tr class="peer">
+<td class="">manager</td>
+<td class="">peer</td>
+<td class="">read</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+</tr>
+<tr class="peer">
+<td class="">manager</td>
+<td class="">peer</td>
+<td class="">edit</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+</tr>
+<tr class="peer">
+<td class="">manager</td>
+<td class="">peer</td>
+<td class="">archive</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+<td class="">Allow</td>
+</tr>
+<tr class="external">
+<td class="">manager</td>
+<td class="">external</td>
+<td class="">read</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="external">
+<td class="">manager</td>
+<td class="">external</td>
+<td class="">edit</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="before external">
+<td class="">manager</td>
+<td class="">external</td>
+<td class="">archive</td>
+<td class="">Deny</td>
+<td class="bad">Allow *</td>
+<td class="">Deny</td>
+</tr>
+<tr class="own">
+<td class="">guest</td>
+<td class="">own</td>
+<td class="">read</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="own">
+<td class="">guest</td>
+<td class="">own</td>
+<td class="">edit</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="own">
+<td class="">guest</td>
+<td class="">own</td>
+<td class="">archive</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="peer">
+<td class="">guest</td>
+<td class="">peer</td>
+<td class="">read</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="peer">
+<td class="">guest</td>
+<td class="">peer</td>
+<td class="">edit</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="peer">
+<td class="">guest</td>
+<td class="">peer</td>
+<td class="">archive</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="external">
+<td class="">guest</td>
+<td class="">external</td>
+<td class="">read</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="external">
+<td class="">guest</td>
+<td class="">external</td>
+<td class="">edit</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+<tr class="external">
+<td class="">guest</td>
+<td class="">external</td>
+<td class="">archive</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+<td class="">Deny</td>
+</tr>
+</tbody></table></div><p>* Decision differs from the approved policy.</p>
+<script>const mode=document.querySelector('#mode');
+function filter(){let n=0; for(const row of document.querySelectorAll('tbody tr')){
+row.hidden=mode.value!=='all'&&!row.classList.contains(mode.value);if(!row.hidden)n++}
+document.querySelector('#count').textContent=n+' cases shown';}
+mode.onchange=filter;filter()</script></html>
