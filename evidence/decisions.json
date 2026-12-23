@@ -1,0 +1,290 @@
+[
+  {
+    "role": "member",
+    "relation": "own",
+    "action": "read",
+    "expected": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "role": "member",
+    "relation": "own",
+    "action": "edit",
+    "expected": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "role": "member",
+    "relation": "own",
+    "action": "archive",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "member",
+    "relation": "peer",
+    "action": "read",
+    "expected": false,
+    "before": true,
+    "after": false
+  },
+  {
+    "role": "member",
+    "relation": "peer",
+    "action": "edit",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "member",
+    "relation": "peer",
+    "action": "archive",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "member",
+    "relation": "external",
+    "action": "read",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "member",
+    "relation": "external",
+    "action": "edit",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "member",
+    "relation": "external",
+    "action": "archive",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "reviewer",
+    "relation": "own",
+    "action": "read",
+    "expected": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "role": "reviewer",
+    "relation": "own",
+    "action": "edit",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "reviewer",
+    "relation": "own",
+    "action": "archive",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "reviewer",
+    "relation": "peer",
+    "action": "read",
+    "expected": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "role": "reviewer",
+    "relation": "peer",
+    "action": "edit",
+    "expected": false,
+    "before": true,
+    "after": false
+  },
+  {
+    "role": "reviewer",
+    "relation": "peer",
+    "action": "archive",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "reviewer",
+    "relation": "external",
+    "action": "read",
+    "expected": false,
+    "before": true,
+    "after": false
+  },
+  {
+    "role": "reviewer",
+    "relation": "external",
+    "action": "edit",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "reviewer",
+    "relation": "external",
+    "action": "archive",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "manager",
+    "relation": "own",
+    "action": "read",
+    "expected": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "role": "manager",
+    "relation": "own",
+    "action": "edit",
+    "expected": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "role": "manager",
+    "relation": "own",
+    "action": "archive",
+    "expected": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "role": "manager",
+    "relation": "peer",
+    "action": "read",
+    "expected": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "role": "manager",
+    "relation": "peer",
+    "action": "edit",
+    "expected": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "role": "manager",
+    "relation": "peer",
+    "action": "archive",
+    "expected": true,
+    "before": true,
+    "after": true
+  },
+  {
+    "role": "manager",
+    "relation": "external",
+    "action": "read",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "manager",
+    "relation": "external",
+    "action": "edit",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "manager",
+    "relation": "external",
+    "action": "archive",
+    "expected": false,
+    "before": true,
+    "after": false
+  },
+  {
+    "role": "guest",
+    "relation": "own",
+    "action": "read",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "guest",
+    "relation": "own",
+    "action": "edit",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "guest",
+    "relation": "own",
+    "action": "archive",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "guest",
+    "relation": "peer",
+    "action": "read",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "guest",
+    "relation": "peer",
+    "action": "edit",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "guest",
+    "relation": "peer",
+    "action": "archive",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "guest",
+    "relation": "external",
+    "action": "read",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "guest",
+    "relation": "external",
+    "action": "edit",
+    "expected": false,
+    "before": false,
+    "after": false
+  },
+  {
+    "role": "guest",
+    "relation": "external",
+    "action": "archive",
+    "expected": false,
+    "before": false,
+    "after": false
+  }
+]
